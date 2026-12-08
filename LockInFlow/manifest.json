@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Focusflow Pomodoro",
+  "version": "1.0.0",
+  "description": "A calm Pomodoro timer with daily and weekly focus progress.",
+  "permissions": ["alarms", "notifications", "storage"],
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Focusflow Pomodoro",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

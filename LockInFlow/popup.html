@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focusflow Pomodoro</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <div><strong>LockInFlow</strong><small>Lock yourself in room</small></div>
+        </div>
+        <button id="settings-toggle" class="icon-button" aria-label="Open timer settings" title="Settings">⚙</button>
+      </header>
+
+      <nav class="tabs" aria-label="Main views">
+        <button class="tab active" data-view="timer">Timer</button>
+        <button class="tab" data-view="progress">Your progress</button>
+      </nav>
+
+      <section id="timer-view" class="view">
+        <div class="mode-picker" role="group" aria-label="Timer mode">
+          <button class="mode active" data-mode="focus">Focus</button>
+          <button class="mode" data-mode="shortBreak">Short break</button>
+          <button class="mode" data-mode="longBreak">Long break</button>
+        </div>
+        <div class="timer-card">
+          <div class="timer-ring">
+            <div class="timer-face">
+              <span id="mode-label">FOCUS TIME</span>
+              <time id="clock" aria-live="polite">25:00</time>
+              <span id="timer-caption">One thing at a time</span>
+            </div>
+          </div>
+          <div class="timer-actions">
+            <button id="start-button" class="primary-button">Start focus</button>
+            <button id="reset-button" class="secondary-button">Reset</button>
+          </div>
+        </div>
+        <label class="task-field">
+          <span>What are you working on?</span>
+          <input id="task-input" type="text" maxlength="100" placeholder="e.g. Read chapter 4">
+        </label>
+        <div class="today-strip">
+          <span><i class="dot"></i><b id="today-count">0</b> sessions today</span>
+          <span><b id="today-minutes">0</b> focus min</span>
+        </div>
+      </section>
+
+      <section id="progress-view" class="view hidden">
+        <div class="progress-heading">
+          <div><span class="eyebrow">YOUR MOMENTUM</span><h1>Progress</h1></div>
+          <span id="goal-badge" class="goal-badge">0 / 8 today</span>
+        </div>
+        <div class="summary-grid">
+          <article class="summary-card"><span>Today</span><strong id="progress-today">0 min</strong><small id="progress-today-sessions">0 focus sessions</small></article>
+          <article class="summary-card"><span>This week</span><strong id="progress-week">0 min</strong><small id="progress-week-sessions">0 focus sessions</small></article>
+        </div>
+        <article class="chart-card">
+          <div class="card-heading"><strong>Focus minutes</strong><span>This week</span></div>
+          <div id="week-chart" class="week-chart" aria-label="Focus minutes by day"></div>
+        </article>
+        <article class="history-card">
+          <div class="card-heading"><strong>Recent sessions</strong><span>Stored on this device</span></div>
+          <ul id="session-list" class="session-list"></ul>
+        </article>
+      </section>
+
+      <section id="settings-panel" class="settings-panel hidden" aria-label="Timer settings">
+        <div class="card-heading"><strong>Timer settings</strong><button id="settings-close" class="text-button">Done</button></div>
+        <div class="settings-grid">
+          <label>Focus <span>minutes</span><input id="focus-minutes" type="number" min="1" max="240"></label>
+          <label>Short break <span>minutes</span><input id="short-minutes" type="number" min="1" max="240"></label>
+          <label>Long break <span>minutes</span><input id="long-minutes" type="number" min="1" max="240"></label>
+          <label>Long break every <span>focus sessions</span><input id="long-every" type="number" min="1" max="240"></label>
+          <label>Daily goal <span>focus sessions</span><input id="daily-goal" type="number" min="1" max="240"></label>
+        </div>
+        <button id="save-settings" class="primary-button save-button">Save settings</button>
+        <p id="settings-message" class="settings-message" role="status"></p>
+      </section>
+      <p id="error-message" class="error-message" role="alert"></p>
+      <footer>Small steps add up. Keep going.</footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
